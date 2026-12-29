@@ -1,104 +1,397 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Matchläge, skiss</title>
-<meta name="claude:search" content="Klickbar skiss av ett matchläge för fotbollsanalys i mobilen. Registrera avslut och hörnor för två lag, placera skott på en plan och titta på ett enkelt analysläge. Mörkt tema med gröna accenter. Inget sparas.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Football Match Analyst</title>
+<meta name="claude:search" content="Matchcenter för fotbollstränare. Registrera skott, mål, hörnor, frisparkar och straffar för båda lagen med matchklocka, och analysera med statistik och skottkarta med zoner. Mörkt tema med gröna accenter, anpassat för mobil.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0d1f18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Matchanalys">
 <style>
-/* Layout: en skärm utan skroll. Ställning överst, två lagkolumner, flikar nederst. */
-:root{color-scheme:dark;--bg:#0d1f18;--panel:#163026;--line:#2c4d3f;--text:#f2f6f3;--dim:#a9bdb3;--us:#43d17a;--them:#c9d3ce;--hi:#ffd23f;--grass:#1d5c3c;--ink:#062014;--warn:#ff8a70}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(barlow-condensed-latin-700-normal.woff2) format('woff2')}
+
+:root{color-scheme:dark;--bg:#0d1f18;--panel:#163026;--line:#2c4d3f;--text:#f2f6f3;--dim:#a9bdb3;--us:#43d17a;--them:#c9d3ce;--warn:#ff8a70;--hi:#ffd23f;--ink:#062014;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.3 Barlow,system-ui,sans-serif}
-main{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:8px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-button{font:600 18px Barlow,system-ui,sans-serif;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer;touch-action:manipulation;user-select:none}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 Barlow,system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:12px 16px}
+main.fit{height:100%;max-width:520px;display:flex;flex-direction:column;gap:8px;padding-block:8px}
+h1,h2,.num{font-family:'Barlow Condensed',Barlow,sans-serif;margin:16px 0 8px;font-variant-numeric:tabular-nums}
+.fit h1{margin:0;text-align:center}
+button,input,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;min-width:0}
+button{cursor:pointer;font-weight:600;touch-action:manipulation}
 button:active{filter:brightness(1.35)}
 button:disabled{opacity:.4}
 :focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.us{background:var(--us);border-color:var(--us);color:var(--ink)}
-.them{background:var(--them);border-color:var(--them);color:var(--ink)}
-.cond{font-family:'Barlow Condensed',Barlow,sans-serif;font-variant-numeric:tabular-nums}
-.note{font-size:13px;color:var(--dim);text-align:center;margin:0}
-.score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;font-weight:600}
-.score b{font-size:44px;line-height:1}
-.time{display:flex;gap:8px;align-items:center}
-.time span{flex:1;text-align:center;font-size:32px;font-weight:700;color:var(--us)}
-.time button{min-width:52px}.time button.us{min-width:92px}
+.us{background:var(--us);color:var(--ink);border-color:var(--us)}
+.them{background:var(--them);color:#14211c;border-color:var(--them)}
+.armed{background:var(--warn);border-color:var(--warn);color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.board{text-align:center;border-block:3px solid var(--line);padding:8px 0;margin:8px 0}
+.score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;font-weight:600;overflow-wrap:anywhere}
+.score b{font:700 44px/1 'Barlow Condensed',sans-serif}
+.time{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+.time button{padding:2px 4px}
+.time .clk{color:var(--us);font:700 28px/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.time .clk.armed{color:var(--ink)}
+.clk small{display:block;font:600 12px Barlow,sans-serif;color:var(--dim)}
+.poss{display:grid;grid-template-columns:1fr auto 1fr;gap:6px}
+.poss button{min-height:48px;font-size:15px;line-height:1.2;padding:4px;overflow:hidden}.poss .dead{min-width:84px}
+.poss button[aria-pressed=false]{opacity:.75}.poss button[aria-pressed=true]{outline:3px solid var(--hi);outline-offset:-3px}
+.heads{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;color:var(--dim);font-size:13px;font-weight:600}
+.heads span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pad{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:6px}
-.pad button{min-height:40px}
-.pad .wide{grid-column:1/-1}
-.msg{min-height:20px;margin:0;text-align:center;font-size:14px;color:var(--hi)}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.tabs{border-top:1px solid var(--line);padding-top:8px}
+.pad button{min-height:0;padding:0 4px;font-size:18px}
+.cell{display:flex;gap:4px;min-width:0;min-height:0}.cell button{flex:2}.cell button+button{flex:1.4;font-size:13px;padding:0 2px}
+.foot{display:flex;gap:8px;align-items:center}
+.msg{flex:1;margin:0;min-height:20px;font-size:14px;color:var(--hi)}
+.foot button{min-width:96px}
+.tabs{border-top:1px solid var(--line);padding-top:8px;flex-wrap:nowrap}
 .tabs button[aria-pressed=true]{border-color:var(--us);color:var(--us)}
 .scroll{flex:1;min-height:0;overflow-y:auto}
-.stat{display:grid;grid-template-columns:44px 1fr 44px;text-align:center;border-bottom:1px solid var(--line);padding:6px 0}
-.pitch{display:block;width:100%;height:auto;background:var(--grass);border-radius:8px;fill:none;stroke:var(--text);stroke-width:.3;touch-action:manipulation}
-h1,h2{font-family:'Barlow Condensed',Barlow,sans-serif;margin:0;text-align:center}
-h1{font-size:28px}h2{font-size:22px;margin-top:12px}
-.big{min-height:60px;font-size:20px}
 .spacer{flex:1}
+.big{min-height:60px;font-size:20px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;margin-bottom:6px}
+.opt small{display:block;font-weight:400;font-size:13px}
+.opt b{color:var(--dim)}.opt[aria-pressed=true] b{color:var(--us)}
+.opt:disabled{opacity:.6}
+.clockin input{font:700 40px 'Barlow Condensed',sans-serif;text-align:center}
+.clockin label{flex:1;text-align:center;margin:0}
+.stat{display:grid;grid-template-columns:44px 1fr 44px;text-align:center;margin:10px 0}
+.bar{display:flex;gap:4px;grid-column:1/-1;height:6px}
+.bar i{flex:1;display:flex;background:var(--panel)}
+.bar i:first-child{justify-content:flex-end}
+.bar s{background:var(--us)}
+.bar i+i s{background:var(--them)}
+.item{border-bottom:1px solid var(--line);padding:8px 0}
+
+.del{color:var(--warn);border-color:var(--warn);background:transparent}
+.sheethead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sheethead h1{margin:0}
+.field{display:grid;grid-template-columns:90px 1fr auto;gap:8px;align-items:center;text-align:left;min-height:60px}
+.field span{color:var(--dim);font-weight:400}
+.ev{display:flex;gap:8px;align-items:center}.ev>b{flex:0 0 52px}.ev>span{flex:1;min-width:0;overflow-wrap:anywhere}.ev button{min-width:80px}
+label{display:block;margin:10px 0;color:var(--dim)}
+label input,label select{display:block;width:100%;margin-top:4px}
+small,.dim{color:var(--dim)}
+.note{text-align:center;margin:0;font-size:14px;color:var(--dim)}
+.warn{color:var(--warn)}
+.pitch{display:block;width:100%;max-width:520px;margin:8px auto;background:#1d5c3c;border-radius:6px;fill:none;stroke:#e8f2ec;stroke-width:.3;touch-action:manipulation}
+.pitch text{fill:#fff;stroke:none;text-anchor:middle;font:600 2.3px Barlow,sans-serif}
+#pick{cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--dim)}
+.legend svg{width:16px;height:16px;vertical-align:-3px;margin-right:4px;background:#1d5c3c;border-radius:3px}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
 <main id="app"></main>
 <script>
-const NAMES={us:'Oss',them:'Motstånd'};
-const TYPES={goal:'Mål',on:'På mål',off:'Utanför',block:'Blockerat',post:'Stolpe',corner:'Hörna',own:'Självmål'};
+/*LOGIC*/
+const TYPES={goal:'Mål',own:'Självmål',on:'Skott på mål',off:'Skott utanför',block:'Blockerat skott',post:'Stolpträff',corner:'Hörna',free:'Frispark'};
 const SHOTS=['goal','on','off','block','post'];
-const XS=[0,13.84,24.84,43.16,54.16,68],LANES=['vänster kant','vänster halvyta','centralt','höger halvyta','höger kant'];
-let ev=[],view='match',pick=null,fewer=false,more=false,msg='Skiss: inget sparas. Tryck på allt du vill.',base=0,since=null,mapTeam='us';
-const $=document.getElementById('app');
-const secs=()=>Math.floor((base+(since?Date.now()-since:0))/1000);
-const clock=()=>String(Math.floor(secs()/60)).padStart(2,'0')+':'+String(secs()%60).padStart(2,'0');
-const count=(t,types)=>ev.filter(e=>e.team===t&&types.includes(e.type)).length;
-const goals=t=>count(t,['goal','own']);
-const b=(act,label,arg='',cls='',extra='')=>`<button class="${cls}" data-act="${act}" data-arg="${arg}" ${extra}>${label}</button>`;
-const zone=p=>{let c=0;while(c<4&&p.x>XS[c+1])c++;return{c,r:p.y<=16.5?0:1}};
-function pitch(inner,id){return `<svg class="pitch" id="${id}" viewBox="-2 -4 72 58.5" aria-label="Planhalva med målet uppåt">${inner}
-<path d="M0 0H68V52.5H0ZM13.84 0V16.5H54.16V0M24.84 0V5.5H43.16V0M30.34 0V-2.4H37.66V0M26.7 16.5A9.15 9.15 0 0 0 41.3 16.5M24.85 52.5A9.15 9.15 0 0 1 43.15 52.5"/>
-<path d="M13.84 16.5V52.5M54.16 16.5V52.5M24.84 5.5V52.5M43.16 5.5V52.5M0 16.5H13.84M54.16 16.5H68" stroke-dasharray="1 1" opacity=".45"/></svg>`}
-const dot=(p,type,r=1.3)=>`<circle cx="${p.x}" cy="${p.y}" r="${r}" style="fill:${type==='goal'?'var(--hi)':'var(--text)'};stroke:var(--ink);stroke-width:.4"/>`;
-function header(){return `<div class="score"><span>${NAMES.us}</span><b class="cond">${goals('us')}–${goals('them')}</b><span>${NAMES.them}</span></div>
-<div class="time">${b('adj','−1',-1,'','aria-label="Minska en minut"')}<span class="cond" id="clock">${clock()}</span>${b('adj','+1',1,'','aria-label="Öka en minut"')}${b('clock',since?'Pausa':'Starta','','us')}</div>`}
-function match(){const main=fewer?['goal','on','off','corner']:Object.keys(TYPES);
-const pair=t=>['us','them'].map(s=>b('add',TYPES[t],s+':'+t,s)).join('');
-let pad=main.map(pair).join('');
-if(fewer)pad+=more?['block','post','own'].map(pair).join(''):b('more','Mer: blockerat, stolpe, självmål','','wide');
-return header()+`<div class="row note"><b>${NAMES.us}</b><b>${NAMES.them}</b></div><div class="pad">${pad}</div>
-<p class="msg" role="status">${msg}</p>${b('undo','Ångra senaste','','',ev.length?'':'disabled')}`}
-function picker(){const e=ev.find(x=>x.id===pick),p=e.pos,z=p&&zone(p);
-const hl=p?`<rect x="${XS[z.c]}" y="${z.r?16.5:0}" width="${XS[z.c+1]-XS[z.c]}" height="${z.r?36:16.5}" style="fill:var(--hi);opacity:.3;stroke:none"/>`:'';
-return `<h1>Var sköt ${NAMES[e.team]}?</h1><p class="note">${TYPES[e.type]}, ${e.min}’. Målet är uppåt. Skottet är redan räknat.</p>
-${pitch(hl+(p?dot(p,e.type):''),'pick')}
-<p class="msg" role="status">${p?(z.r?'Utanför':'Innanför')+' 16,5 m, '+LANES[z.c]+'. Tryck igen för att flytta.':'Tryck där avslutet togs.'}</p>
-<div class="spacer"></div>${b('done','Klar','','us big',p?'':'disabled')}${b('skip','Hoppa över position','','big')}${b('cancel','Ta bort skottet')}`}
-function analys(){const rows=[['Mål',['goal','own']],['Skott',SHOTS],['Skott på mål',['goal','on']],['Utanför',['off']],['Blockerade',['block']],['Stolpe',['post']],['Hörnor',['corner']]];
-const placed=ev.filter(e=>e.team===mapTeam&&e.pos);
-return header()+`<div class="scroll"><div class="stat note"><b>${NAMES.us}</b><span></span><b>Mot</b></div>
-${rows.map(([n,t])=>`<div class="stat"><b>${count('us',t)}</b><span>${n}</span><b>${count('them',t)}</b></div>`).join('')}
-<h2>Skottkarta</h2><div class="row">${b('map','Våra avslut','us',mapTeam==='us'?'us':'')}${b('map','Insläppta','them',mapTeam==='them'?'them':'')}</div>
-<p class="note">${placed.length} avslut med position. Gul punkt är mål.</p>${pitch(placed.map(e=>dot(e.pos,e.type)).join(''),'map')}
-<h2>Händelser</h2>${ev.length?[...ev].reverse().map(e=>`<div class="stat"><b>${e.min}’</b><span>${TYPES[e.type]}, ${NAMES[e.team]}</span><span></span></div>`).join(''):'<p class="note">Inga händelser ännu.</p>'}
-<h2>Testval för skissen</h2><div class="row">${b('fewer','Alla sju knappar','0',fewer?'':'us')}${b('fewer','Färre + Mer','1',fewer?'us':'')}</div></div>`}
-function render(){const s=$.querySelector('.scroll'),top=s?s.scrollTop:0;
-$.innerHTML=pick?picker():(view==='match'?match():analys())+`<nav class="row tabs">${['match','analys'].map(v=>b('view',v==='match'?'Match':'Analys',v,'',`aria-pressed="${view===v}"`)).join('')}</nav>`;
-const n=$.querySelector('.scroll');if(n)n.scrollTop=top}
-$.addEventListener('click',x=>{const svg=x.target.closest('#pick');
-if(svg){const p=new DOMPoint(x.clientX,x.clientY).matrixTransform(svg.getScreenCTM().inverse());
-ev.find(e=>e.id===pick).pos={x:Math.min(68,Math.max(0,p.x)),y:Math.min(52.5,Math.max(0,p.y))};return render()}
-const btn=x.target.closest('button');if(!btn)return;const{act,arg}=btn.dataset;
-if(act==='add'){const[team,type]=arg.split(':'),e={id:Date.now()+Math.random(),team,type,min:Math.floor(secs()/60)+1};ev.push(e);more=false;navigator.vibrate?.(40);
-msg=`Sparat: ${TYPES[type]}, ${NAMES[team]}, ${e.min}’`;if(SHOTS.includes(type))pick=e.id}
-if(act==='done'||act==='skip'){if(act==='skip')delete ev.find(e=>e.id===pick).pos;pick=null}
-if(act==='cancel'){ev=ev.filter(e=>e.id!==pick);pick=null;msg='Skottet togs bort.'}
-if(act==='undo'){const e=ev.pop();if(e)msg=`Ångrat: ${TYPES[e.type]}, ${NAMES[e.team]}`}
-if(act==='clock'){if(since){base+=Date.now()-since;since=null}else since=Date.now()}
-if(act==='adj'){base=Math.max(0,base+arg*60000)}
-if(act==='view')view=arg;
-if(act==='more')more=true;
+const PEN_TYPES=['goal','on','off','post'];
+function stats(ev,team){const e=ev.filter(x=>x.team===team),n=(...t)=>e.filter(x=>t.includes(x.type)).length,p=e.filter(x=>x.pen);
+return{Mål:n('goal','own'),Skott:n(...SHOTS),'Skott på mål':n('goal','on'),'Skott utanför':n('off'),'Blockerade skott':n('block'),Stolpträffar:n('post'),Hörnor:n('corner'),Frisparkar:n('free'),Straffar:p.length,'Straffmål':p.filter(x=>x.type==='goal').length}}
+function minute(e,h){const m=Math.floor(e.sec/60)+1,base=(e.period-1)*h;return m>h?(base+h)+'+'+(m-h):String(base+m)}
+function inFilter(e,f,h){if(f==='all')return true;if(f==='1'||f==='2')return e.period===+f;
+const t=(e.period-1)*h+Math.min(Math.floor(e.sec/60),h-1);return Math.floor(t/15)===+f.slice(1)}
+const XS=[0,13.84,24.84,43.16,54.16,68],YS=[0,16.5,52.5],LANES=['V. kant','V. halvyta','Centralt','H. halvyta','H. kant'];
+const SPOT={x:34,y:11};
+function zoneOf(p){let c=0;while(c<4&&p.x>XS[c+1])c++;return{lane:c,row:p.y<=16.5?0:1}}
+function zones(list){const z=[[0,0,0,0,0],[0,0,0,0,0]];list.forEach(e=>{const{lane,row}=zoneOf(e.pos);z[row][lane]++});return z}
+const BODY={head:'Nick'};
+const tags=e=>[e.pen?'Straff':'',BODY[e.body],e.volley?'Volley':''].filter(Boolean).join(', ');
+const hasStyle=(e,k)=>k==='all'||(k==='volley'?!!e.volley:k==='none'?e.body!=='head'&&!e.volley:e.body===k);
+const num=v=>typeof v==='number'&&isFinite(v),okId=v=>/^[a-z0-9]+$/i.test(v);
+function merge(list,data){if(!data||!Array.isArray(data.matches))throw 0;
+const good=data.matches.filter(m=>m&&okId(m.id)&&num(m.half)&&num(m.elapsed)&&[1,2].includes(m.period)&&Array.isArray(m.events)&&['us','them','date','arena','kind'].every(k=>typeof m[k]==='string')&&m.events.every(e=>e&&okId(e.id)&&['us','them'].includes(e.team)&&Object.hasOwn(TYPES,e.type)&&[1,2].includes(e.period)&&num(e.sec)&&(!e.pos||num(e.pos.x)&&num(e.pos.y)))).map(m=>({...m,since:null}));
+const has=m=>list.some(x=>x.id===m.id),add=good.filter(m=>!has(m)),dup=good.filter(has);
+return{add,dup,bad:data.matches.length-good.length}}
+function possTotals(m,now){const p=[0,1].map(i=>({us:+m.poss?.[i]?.us||0,them:+m.poss?.[i]?.them||0}));if(m.ball==='us'||m.ball==='them')p[m.period-1][m.ball]+=Math.max(0,now-(+m.mark||0));return p}
+const share=(a,b)=>a+b?Math.round(a/(a+b)*100):null;
+/*END*/
+const KEY='fma-v1',UI='fma-ui',app=document.getElementById('app');
+const BUTTONS={goal:'Mål',own:'Självmål',on:'På mål',off:'Utanför',block:'Blockerat',post:'Stolpe',corner:'Hörna',free:'Frispark',pen:'Straff'};
+const DEFAULT_ON={goal:true,own:false,on:true,off:true,block:true,post:false,corner:true,free:true,pen:true};
+const PARTNER={own:'goal',post:'block'};
+const HINT={goal:'Alltid på',own:'Räknas inte som skott',free:'Räkna farliga, på offensiv halva',pen:'Du väljer mål, räddad, utanför eller stolpe'};
+let db={matches:[]},canSave=true,saveError='',view='home',cur=null,tab='match',overlay='',filter='all',armed='',armTimer=0,pick=null,draft=null,pen=null,clockEdit=null,mapTeam='us',mapBody='all',seasonSel='all',dl=null,note='',msg='',incoming=null,edit=null,backTop=null,offlineReady=false;
+window.claude?.use?.('downloads').then(d=>{dl=d});
+try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s);if(!db||!Array.isArray(db.matches))throw 0}catch(e){db={matches:[]};canSave=false;saveError='Sparad data kunde inte läsas. Inget skrivs över, och nya registreringar sparas inte.'}
+try{const u=JSON.parse(localStorage.getItem(UI));if(u&&db.matches.some(m=>m.id===u.cur)){view='live';cur=u.cur;tab=u.tab==='analys'?'analys':'match'}}catch(e){}
+function save(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(db));saveError=''}catch(e){saveError='Kunde inte spara i den här webbläsaren. Stäng inte sidan.'}}
+const conf=()=>{db.settings??={};db.settings.on??={...DEFAULT_ON};return db.settings};
+const enabled=k=>k==='goal'||(conf().on[k]??DEFAULT_ON[k]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const match=()=>db.matches.find(m=>m.id===cur);
+const clockMs=m=>m.elapsed+(m.since?Date.now()-m.since:0);
+const secs=m=>Math.floor(clockMs(m)/1000);
+const two=n=>String(n).padStart(2,'0');
+const clockText=m=>{const s=secs(m),t=s+(m.period-1)*m.half*60,over=s-m.half*60;
+return over>=0?`${m.period*m.half}:00 +${Math.floor(over/60)}:${two(over%60)}`:`${two(Math.floor(t/60))}:${two(t%60)}`};
+const names=m=>m.home?[m.us,m.them]:[m.them,m.us];
+const sides=m=>m.home?['us','them']:['them','us'];
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const stop=m=>{if(m.since){m.elapsed+=Date.now()-m.since;m.since=null}};
+const flush=m=>{const now=clockMs(m);m.poss=possTotals(m,now);m.mark=now};
+const btn=(act,text,arg='',cls='',extra='')=>`<button class="${cls}${armed===act+arg?' armed':''}" data-act="${act}" data-arg="${arg}" ${extra}>${armed===act+arg?'Tryck igen':text}</button>`;
+const options=(list,sel)=>list.map(([k,v])=>`<option value="${k}" ${k===sel?'selected':''}>${v}</option>`).join('');
+
+function meter(label,a,b){const s=share(a,b);return `<div class="stat"><b class="num" style="margin:0">${s===null?'–':s+'%'}</b><span>${label}</span><b class="num" style="margin:0">${s===null?'–':100-s+'%'}</b><div class="bar"><i><s style="width:${s||0}%"></s></i><i><s style="width:${s===null?0:100-s}%"></s></i></div></div>`}
+function meters(m){const p=possTotals(m,clockMs(m)),[l,r]=sides(m);return meter('Hela matchen',p[0][l]+p[1][l],p[0][r]+p[1][r])+meter('Halvlek 1',p[0][l],p[0][r])+meter('Halvlek 2',p[1][l],p[1][r])}
+function pct(m,s){const p=possTotals(m,clockMs(m)),u=p[0].us+p[1].us,t=p[0].them+p[1].them,v=share(u,t);return v===null?'–':(s==='us'?v:100-v)+' %'}
+
+function pitch(id,inner,z){const max=z?Math.max(1,...z.flat()):1,total=z?z.flat().reduce((a,b)=>a+b,0):0;
+return `<svg class="pitch" id="${id}" viewBox="-1 -3 70 59" role="img" aria-label="Anfallande planhalva med målet uppåt">
+${z?z.map((r,i)=>r.map((n,c)=>n?`<rect x="${XS[c]}" y="${YS[i]}" width="${XS[c+1]-XS[c]}" height="${YS[i+1]-YS[i]}" style="fill:#ffd23f;fill-opacity:${.15+.5*n/max};stroke:none"/>`:'').join('')).join(''):''}
+<path d="M0 0H68V52.5H0ZM13.84 0V16.5H54.16V0M24.84 0V5.5H43.16V0M30.34 0V-2H37.66V0M26.7 16.5A9.15 9.15 0 0 0 41.3 16.5M24.85 52.5A9.15 9.15 0 0 1 43.15 52.5"/>
+<path d="M13.84 16.5V52.5M54.16 16.5V52.5M24.84 5.5V52.5M43.16 5.5V52.5M0 16.5H13.84M54.16 16.5H68" stroke-dasharray="1 1" opacity=".6"/>
+${LANES.map((t,c)=>`<text x="${(XS[c]+XS[c+1])/2}" y="55">${t}</text>`).join('')}
+${z?z.map((r,i)=>r.map((n,c)=>`<text x="${(XS[c]+XS[c+1])/2}" y="${i?34:5}" style="font-size:3px">${n} (${total?Math.round(n/total*100):0}%)</text>`).join('')).join(''):''}${inner}</svg>`}
+function shape(type,x,y){const c='stroke="#fff" stroke-width=".4"';
+if(type==='goal')return `<circle cx="${x}" cy="${y}" r="1.6" ${c} fill="#ffd23f"/>`;
+if(type==='own')return `<path d="M${x} ${y-1.7}l1.8 3.1h-3.6Z" ${c} fill="#ffd23f"/>`;
+if(type==='on')return `<circle cx="${x}" cy="${y}" r="1.1" fill="#fff" stroke="none"/>`;
+if(type==='off')return `<circle cx="${x}" cy="${y}" r="1.1" ${c} fill="none"/>`;
+if(type==='block')return `<rect x="${x-1}" y="${y-1}" width="2" height="2" ${c} fill="#14211c"/>`;
+return `<path d="M${x} ${y-1.4}l1.4 1.4l-1.4 1.4l-1.4-1.4Z" ${c} fill="#ff8a70"/>`}
+const mark=e=>shape(e.type,e.pos.x,e.pos.y);
+/* Straffar ligger på samma punkt, så de sprids i sidled för att alla ska synas */
+function marks(list){const p=list.filter(e=>e.pen);return list.map(e=>e.pen?shape(e.type,SPOT.x+(p.indexOf(e)-(p.length-1)/2)*Math.min(2.4,16/p.length),SPOT.y):mark(e)).join('')}
+const legend=()=>`<p class="legend">${[['goal','Mål'],['on','På mål'],['off','Utanför'],['block','Blockerat'],['post','Stolpe'],['own','Självmål']].map(([k,v])=>`<span><svg viewBox="-2.2 -2.2 4.4 4.4">${shape(k,0,0)}</svg>${v}</span>`).join('')}</p>`;
+
+function shotMap(ev,filtered){const base=ev.filter(e=>e.team===mapTeam&&SHOTS.includes(e.type)),all=base.filter(e=>hasStyle(e,mapBody)),styles=[...Object.entries(BODY),['volley','Volley'],['none','Skott']],placed=all.filter(e=>e.pos),z=zones(placed),inBox=z[0][1]+z[0][2]+z[0][3],owns=mapBody==='all'?ev.filter(e=>e.team===mapTeam&&e.type==='own'&&e.pos):[];
+return `<h2>Skottkarta med zoner</h2><div class="row">${btn('map','Våra avslut','us',mapTeam==='us'?'us':'')}${btn('map','Insläppta avslut','them',mapTeam==='them'?'them':'')}</div>
+<select id="body" aria-label="Visa avslutstyp" style="width:100%;margin-top:8px">${options([['all','Alla avslutstyper'],...styles],mapBody)}</select>
+${pitch('shots',marks(placed)+owns.map(mark).join(''),z)}${legend()}
+${styles.map(([k,v])=>{const l=base.filter(e=>hasStyle(e,k));return l.length?`<div class="item row"><span>${v}</span><span>${l.length} avslut, ${l.filter(e=>e.type==='goal').length} mål</span></div>`:''}).join('')}
+<p>I straffområdet: <b>${inBox}</b>. Utanför: <b>${placed.length-inBox}</b>.<br><small>${placed.length} av ${all.length} avslut har position. Självmål ingår inte i zonerna.${filtered?' Följer tidsfiltret ovan.':''}</small></p>`}
+
+function home(){
+const done=db.matches.filter(m=>m.done),r=[0,0,0];let gf=0,ga=0;
+done.forEach(m=>{const a=stats(m.events,'us').Mål,b=stats(m.events,'them').Mål;gf+=a;ga+=b;r[a>b?0:a===b?1:2]++});
+return `<h1>Football Match Analyst</h1>
+<p class="note">${offlineReady?'✓ Redo att användas utan internet':'Inte redo utan internet ännu'}</p>
+<div class="board"><div class="num" style="font-size:30px">${r[0]} vinster, ${r[1]} oavgjorda, ${r[2]} förluster</div><div class="dim">Målskillnad ${gf}–${ga} i ${done.length} avslutade matcher</div></div>
+<div class="row">${btn('new','Skapa match','','us')}${btn('season','Sammanställ alla matcher')}</div>
+<h2>Matcher</h2>${db.matches.length?'':'<p class="dim">Inga matcher ännu. Skapa en för att börja registrera.</p>'}
+${[...db.matches].sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<div class="item row"><span style="flex:3">${esc(names(m).join(' – '))} <b>${sides(m).map(s=>stats(m.events,s).Mål).join('–')}</b><br><small>${esc(m.date)} ${esc(m.arena)}, ${esc(m.kind)}${m.done?'':', pågår/ej avslutad'}</small></span>${btn('open','Öppna',m.id)}${btn('del','Radera',m.id)}</div>`).join('')}
+<h2>Säkerhetskopia</h2><div class="row">${btn('share','Dela','','us')}${btn('backup','Spara alla matcher till fil')}</div>
+<p class="note">Båda tar med alla matcher.</p>
+<label>Läs in matcher från en sparad fil<input id="restore" type="file" accept=".json,.txt,application/json,text/plain"></label>
+${incoming?`<p class="warn" role="alert">Filen innehåller ${incoming.length} ${incoming.length===1?'match':'matcher'} som redan finns här: ${incoming.map(m=>esc(names(m).join(' – ')+' '+m.date)).join(', ')}. Ersätta med innehållet i filen?</p><div class="row">${btn('replace','Ersätt','yes')}${btn('keep','Behåll mina','','us')}</div>`:''}
+<p role="status">${note}</p><small>${db.backedUp?'Senaste säkerhetskopia: '+esc(db.backedUp):'Ingen säkerhetskopia sparad ännu.'}</small>`}
+
+function form(m){const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),v=m||{us:db.matches.at(-1)?.us||'',them:'',home:true,date:d,arena:'',kind:'Seriematch',half:45};
+return `<h1>${m?'Ändra matchinformation':'Ny match'}</h1>
+<label>Vårt lag<input id="us" value="${esc(v.us)}"></label>
+<label>Motståndare<input id="them" value="${esc(v.them)}"></label>
+<label>Vi spelar<select id="home">${options([['1','Hemma'],['','Borta']],v.home?'1':'')}</select></label>
+<label>Datum<input id="date" type="date" value="${esc(v.date)}"></label>
+<label>Arena<input id="arena" value="${esc(v.arena)}"></label>
+<label>Matchtyp<select id="kind">${options(['Seriematch','Träningsmatch','Cupmatch'].map(k=>[k,k]),v.kind)}</select></label>
+<label>Minuter per halvlek<input id="half" type="number" min="1" max="60" value="${+v.half}"></label>
+<div class="row">${m?btn('close','Avbryt')+btn('saveinfo','Spara','','us'):btn('home','Avbryt')+btn('create','Skapa match','','us')}</div>`}
+
+function header(m){const[l,r]=sides(m),end=m.period===1?'Halvlek slut':m.done?'Öppna igen':'Match slut';
+return `<div class="row" style="justify-content:flex-start">${btn('home','‹ Alla matcher','','',' style="flex:none;white-space:nowrap;min-height:36px;padding:4px 10px;font-size:14px"')}<small style="text-align:right">${m.done?'Matchen avslutad':esc(m.kind)}</small></div>
+<div class="score"><span>${esc(names(m)[0])}</span><b>${stats(m.events,l).Mål}–${stats(m.events,r).Mål}</b><span>${esc(names(m)[1])}</span></div>
+<div class="time">${btn('time',`<span id="clock">${clockText(m)}</span><small>Halvlek ${m.period} · ändra ✎</small>`,'','clk')}${btn('clock',m.since?'Pausa':secs(m)?'Återuppta':'Starta','','us')}${btn(m.period===1?'half':'end',end)}</div>`}
+
+function pad(m,side){const order=Object.keys(BUTTONS),rows=order.filter(t=>enabled(t)&&!(PARTNER[t]&&side&&enabled(PARTNER[t])));
+const one=(t,s)=>btn('add',BUTTONS[t],s+':'+t,s);
+return rows.map(t=>{const extra=side&&Object.keys(PARTNER).find(x=>PARTNER[x]===t&&enabled(x));return sides(m).map(s=>extra?`<div class="cell">${one(t,s)}${one(extra,s)}</div>`:one(t,s)).join('')}).join('')}
+
+function matchTab(m,side){const s=conf(),rows=Object.keys(BUTTONS).filter(enabled).length;
+return header(m)+(s.showPoss?`<div class="poss">${[sides(m)[0],null,sides(m)[1]].map(k=>k?btn('ball',`${esc(m[k])}<br><span id="p-${k}">${pct(m,k)}</span>`,k,k,`aria-pressed="${m.ball===k}"`):btn('ball','Död boll','','dead',`aria-pressed="${!m.ball}"`)).join('')}</div>`:`<div class="heads">${names(m).map(n=>`<span>${esc(n)}</span>`).join('')}</div>`)
++`<div class="pad" style="max-height:${rows*72}px">${pad(m,side)}</div><div class="spacer" style="flex:0 1 auto"></div>
+<div class="foot"><p class="msg" role="status">${esc(msg)}</p>${btn('undo','Ångra','','',m.events.length?'':'disabled')}</div>`}
+
+function analysis(m){const[l,r]=sides(m),ev=m.events.filter(e=>inFilter(e,filter,m.half)),x=stats(ev,l),y=stats(ev,r),p=possTotals(m,clockMs(m)),hasPoss=p.some(h=>h.us+h.them);
+const bins=Array.from({length:Math.ceil(m.half*2/15)},(_,i)=>['b'+i,`${i*15+1}–${Math.min(i*15+15,m.half*2)} min`]);
+return header(m)+`<div class="scroll">
+<div class="row">${btn('info','Ändra matchinformation')}${btn('opts','Välj knappar')}</div>
+<h2>Statistik</h2><select id="filter" style="width:100%" aria-label="Tidsfilter">${options([['all','Hela matchen'],['1','Första halvlek'],['2','Andra halvlek'],...bins],filter)}</select>
+<div class="heads" style="margin-top:8px">${names(m).map(n=>`<span>${esc(n)}</span>`).join('')}</div>
+${Object.keys(x).map(k=>{const max=Math.max(x[k],y[k],1);return `<div class="stat"><b class="num" style="margin:0">${x[k]}</b><span>${k}</span><b class="num" style="margin:0">${y[k]}</b><div class="bar"><i><s style="width:${x[k]/max*100}%;background:var(--${l})"></s></i><i><s style="width:${y[k]/max*100}%;background:var(--${r})"></s></i></div></div>`}).join('')}
+${conf().showPoss||hasPoss?`<h2>Bollinnehav</h2><div id="poss">${meters(m)}</div><small>Uppskattning efter dina tryck. Räknas bara när klockan går.</small>`:''}
+${shotMap(ev,true)}<h2>Händelser</h2>${m.events.length?'':'<p class="dim">Inga händelser ännu.</p>'}
+${[...m.events].sort((a,b)=>b.period-a.period||b.sec-a.sec).map(e=>`<div class="item ev"><b>${minute(e,m.half)}’</b><span>${TYPES[e.type]} · ${esc(m[e.team])}${tags(e)?`<br><small>${tags(e)}</small>`:''}</span>${btn('edit','Ändra',e.id)}</div>`).join('')}</div>`}
+
+const hasPlace=e=>!e.pen&&(SHOTS.includes(e.type)||e.type==='own');
+function placeText(e){if(e.pen)return 'Straffpunkten';if(!e.pos)return 'Ingen position';const z=zoneOf(e.pos);return LANES[z.lane].replace('V.','Vänster').replace('H.','Höger')+', '+(z.row?'utanför':'innanför')+' 16,5 m'}
+function eventSheet(m){const e=edit.d,field=(k,label,value,off)=>btn('field',`<span>${label}</span>${value}<b>${off?'':'›'}</b>`,k,'field',off?'disabled':'');
+if(edit.sub==='time')return `<h1>Ändra händelsens tid</h1><div class="row">${[1,2].map(n=>btn('evhalf','Halvlek '+n,n,e.period===n?'us':'',`aria-pressed="${e.period===n}"`)).join('')}</div>
+<p class="note">Matchtid. Halvlek ${e.period} börjar på ${(e.period-1)*m.half}:00.</p>
+<div class="row clockin"><label>Minut<input id="min" type="number" inputmode="numeric" min="0" value="${edit.min}"></label><label>Sekund<input id="sec" type="number" inputmode="numeric" min="0" max="59" value="${edit.sec}"></label></div>
+<div class="row">${btn('evstep','−1 min',-60,'big')}${btn('evstep','+1 min',60,'big')}</div>
+<div class="row">${btn('evstep','−10 sek',-10)}${btn('evstep','+10 sek',10)}</div>
+<p class="note warn" role="status">${edit.err}</p><div class="spacer"></div>${btn('evtime','Klar','','us big')}${btn('back','Avbryt')}`;
+if(edit.sub==='type')return `<h1>Välj typ</h1><div class="scroll">${Object.entries(TYPES).filter(([k])=>!e.pen||PEN_TYPES.includes(k)).map(([k,v])=>btn('evtype',v,k,'opt'+(e.type===k?' us':''))).join('')}</div>${btn('back','Avbryt')}`;
+if(edit.sub==='team')return `<h1>Välj lag</h1><div class="spacer"></div>${sides(m).map(k=>btn('evteam',esc(m[k])+(e.team===k?' ✓':''),k,k+' big')).join('')}<div class="spacer"></div>${btn('back','Avbryt')}`;
+if(edit.sub==='del')return `<h1>Vill du verkligen ta bort?</h1><p class="note">${minute(e,m.half)}’ ${TYPES[e.type]}, ${esc(m[e.team])}</p><div class="spacer"></div>${btn('back','Avbryt','','us big')}<div class="spacer"></div>${btn('evdelyes','Ja, ta bort händelsen','','del')}`;
+return `<div class="sheethead"><h1>Ändra händelse</h1>${btn('evdel','Ta bort','','del')}</div>
+${field('time','Tid',`${minute(e,m.half)}’ (halvlek ${e.period})`)}${field('type','Typ',(e.pen?'Straff: ':'')+TYPES[e.type])}${field('team','Lag',esc(m[e.team]))}${hasPlace(e)||e.pen?field('place','Placering',placeText(e)+(BODY[e.body]||e.volley?'<br>'+[BODY[e.body],e.volley?'Volley':''].filter(Boolean).join(', '):''),e.pen):''}
+<div class="spacer"></div>${btn('evsave','Spara ändringen','','us big')}${btn('close','Avbryt','','big')}`}
+
+const picked=m=>edit?edit.d:m.events.find(x=>x.id===pick);
+function picker(m){const e=picked(m),own=e.type==='own',p=draft,z=p&&zoneOf(p);
+const hl=z?`<rect x="${XS[z.lane]}" y="${YS[z.row]}" width="${XS[z.lane+1]-XS[z.lane]}" height="${YS[z.row+1]-YS[z.row]}" style="fill:#ffd23f;fill-opacity:.3;stroke:none"/>`:'';
+return `<h1>${own?'Var kom bollen ifrån?':'Var sköt '+esc(m[e.team])+'?'}</h1><p class="note">${TYPES[e.type]}, ${minute(e,m.half)}’. Målet är uppåt.${edit?'':own?' Målet är redan räknat.':' Skottet är redan räknat.'}</p>
+${own?'':`<div class="row">${Object.entries(BODY).map(([k,v])=>btn('body',v,k,e.body===k?'us':'')).join('')}${btn('volley','Volley','',e.volley?'us':'')}</div>`}
+${pitch('pick',hl+(p?shape(e.type,p.x,p.y):''))}
+<p class="note" role="status">${z?(z.row?'Utanför':'Innanför')+' 16,5 m, '+LANES[z.lane].replace('V.','vänster').replace('H.','höger').toLowerCase()+'. Tryck igen för att flytta.':'Tryck där avslutet togs.'}</p><div class="spacer"></div>
+${btn('done','Klar','','us big',p?'':'disabled')}${edit?btn('back','Avbryt','','big'):btn('skip','Hoppa över position','','big')+btn('rm',own?'Ta bort självmålet':'Ta bort skottet',e.id)}`}
+
+function penalty(m){return `<h1>Straff för ${esc(m[pen.team])}</h1><p class="note">Hur gick det? Markeringen läggs på straffpunkten.</p><div class="spacer"></div>
+${[['goal','Mål','us'],['on','Räddad',''],['off','Utanför',''],['post','Stolpe','']].map(([k,v,c])=>btn('penres',v,k,c+' big')).join('')}<div class="spacer"></div>${btn('close','Avbryt')}`}
+
+function timeSheet(m){return `<h1>Ändra tid</h1><p class="note">Skriv matchtiden eller stega. Halvlek ${m.period} börjar på ${(m.period-1)*m.half}:00.</p>
+<div class="row clockin"><label>Minut<input id="min" type="number" inputmode="numeric" min="0" value="${clockEdit.min}"></label><label>Sekund<input id="sec" type="number" inputmode="numeric" min="0" max="59" value="${clockEdit.sec}"></label></div>
+<div class="row">${btn('step','−1 min',-60,'big')}${btn('step','+1 min',60,'big')}</div>
+<div class="row">${btn('step','−10 sek',-10)}${btn('step','+10 sek',10)}</div>
+<p class="note warn" role="status">${clockEdit.err}</p>
+${m.period===2?btn('unhalf','Ångra halvlek slut, tillbaka till halvlek 1','','big'):''}
+<div class="spacer"></div>${btn('savetime','Spara tiden','','us big')}${btn('close','Avbryt')}`}
+
+function buttonSheet(){const s=conf(),row=(act,arg,name,hint,on,extra='')=>btn(act,`<span>${name}<small class="dim">${hint}</small></span><b>${on?'På':'Av'}</b>`,arg,'opt',`aria-pressed="${on}" ${extra}`);
+return `<h1>Välj knappar</h1><div class="scroll">${Object.entries(BUTTONS).map(([k,v])=>row('toggle',k,v,HINT[k]||'',enabled(k),k==='goal'?'disabled':'')).join('')}
+${row('poss','','Bollinnehav','Kräver ett tryck vid varje bollbyte',!!s.showPoss)}<p class="note">Gäller alla matcher. Redan registrerade händelser finns kvar.</p></div>${btn('close','Klar','','us big')}`}
+
+function shareSheet(){return `<h1>Matchen är avslutad</h1><p class="note">Spara en kopia av alla matcher, till exempel i Drive, eller skicka den till en tränarkollega.</p><div class="spacer"></div>
+${btn('share','Dela säkerhetskopia','','us big')}<p class="note" role="status">${esc(note)}</p><div class="spacer"></div>${btn('close','Inte nu','','big')}`}
+
+/* Filen delas som .txt, eftersom Android inte tillåter att .json delas. Innehållet är detsamma. */
+function shareFile(){const day=new Date().toLocaleDateString('sv-SE'),file=new File([JSON.stringify(db)],`matcher-${day}.txt`,{type:'text/plain'});
+const done=text=>{note=text;render()};
+const download=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();done('Delning fungerar inte här. En nedladdning har startats i stället, kontrollera att filen finns.')};
+if(!navigator.canShare?.({files:[file]})){download();return}
+navigator.share({files:[file]}).then(()=>{db.backedUp=day;save();if(overlay==='share'){overlay='';msg='Säkerhetskopian är delad.'}done('Delningen är klar. Kontrollera att filen finns där du skickade den.')},
+e=>e.name==='AbortError'?done('Inget delades.'):download())}
+
+function season(){const list=db.matches.filter(m=>m.events.length&&(seasonSel==='all'||(seasonSel==='home'?m.home:seasonSel==='away'?!m.home:m.kind===seasonSel))).sort((a,b)=>a.date.localeCompare(b.date));
+const ev=list.flatMap(m=>m.events),x=stats(ev,'us'),y=stats(ev,'them'),n=list.length,r=[0,0,0],open=list.filter(m=>!m.done).length;
+list.filter(m=>m.done).forEach(m=>{const a=stats(m.events,'us').Mål,b=stats(m.events,'them').Mål;r[a>b?0:a===b?1:2]++});
+const avg=v=>(v/(n||1)).toFixed(1).replace('.',','),line=(a,b,c)=>`<div class="item row"><span>${a}</span><span>${b}</span><span>${c}</span></div>`;
+let a=0,b=0,c=0;list.forEach(m=>{const p=possTotals(m,m.elapsed),u=p[0].us+p[1].us,t=p[0].them+p[1].them;a+=u;b+=t;if(u+t)c++});
+return `<div class="row">${btn('home','Tillbaka')}</div><h1>Alla matcher</h1>
+<select id="season" aria-label="Urval" style="width:100%">${options([['all','Alla matcher'],['home','Hemmamatcher'],['away','Bortamatcher'],['Seriematch','Seriematcher'],['Träningsmatch','Träningsmatcher'],['Cupmatch','Cupmatcher']],seasonSel)}</select>
+<p>${n} matcher med ${ev.length} registrerade händelser. Avslutade: ${r[0]} vinster, ${r[1]} oavgjorda, ${r[2]} förluster.${open?` ${open} ej avslutade matcher ingår i siffrorna nedan.`:''}</p>
+${n?`${line('<small>Totalt (snitt per match)</small>','<b>Vi</b>','<b>Motståndare</b>')}${Object.keys(x).map(k=>line(k,`${x[k]} (${avg(x[k])})`,`${y[k]} (${avg(y[k])})`)).join('')}
+${c?`<h2>Bollinnehav (vi – motståndare)</h2>${meter(c+' matcher',a,b)}`:''}
+${shotMap(ev,false)}<h2>Match för match</h2>${list.map(m=>{const a=stats(m.events,'us'),b=stats(m.events,'them');return line(`${esc(m.them)}<br><small>${esc(m.date)}, ${m.home?'hemma':'borta'}</small>`,`Mål ${a.Mål}–${b.Mål}`,`Skott ${a.Skott}–${b.Skott}`)}).join('')}`:'<p class="dim">Inga matcher med händelser i det här urvalet.</p>'}`}
+
+function render(){
+const old=app.querySelector('.scroll'),top=old&&old.dataset.k===tab+overlay+(edit?edit.sub:'')?old.scrollTop:0,m=match();
+const warn=saveError?`<p class="warn" role="alert">${saveError}</p>`:'';
+let html,fit=false;
+if(view!=='live'||!m)html=view==='new'?form():view==='season'?season():home();
+else if(edit?edit.sub==='place':m.events.some(e=>e.id===pick)){fit=true;html=picker(m)}
+else if(edit){fit=true;html=eventSheet(m)}
+else if(overlay==='info')html=form(m);
+else{fit=true;
+html=pen?penalty(m):overlay==='time'?timeSheet(m):overlay==='opts'?buttonSheet():overlay==='share'?shareSheet():(tab==='match'?matchTab(m,false):analysis(m))+`<nav class="row tabs">${[['match','Match'],['analys','Analys']].map(([k,v])=>btn('tab',v,k,'',`aria-pressed="${tab===k}"`)).join('')}</nav>`}
+app.className=fit?'fit':'';app.innerHTML=warn+html;
+/* Smala knappar bredvid när raderna annars blir för låga */
+const first=app.querySelector('.pad button');
+if(first&&(enabled('own')||enabled('post'))&&first.offsetHeight<40)app.querySelector('.pad').innerHTML=pad(m,true);
+const sc=app.querySelector('.scroll');if(sc){sc.dataset.k=tab+overlay+(edit?edit.sub:'');sc.scrollTop=top;if(!edit&&!overlay&&tab==='analys'&&backTop!==null){sc.scrollTop=backTop;backTop=null}}
+try{localStorage.setItem(UI,JSON.stringify({cur:view==='live'?cur:null,tab}))}catch(e){}}
+
+const val=id=>document.getElementById(id).value.trim();
+const info=()=>({us:val('us')||'Vårt lag',them:val('them')||'Motståndare',home:!!val('home'),date:val('date'),arena:val('arena'),kind:val('kind'),half:Math.min(60,Math.max(1,parseInt(val('half'))||45))});
+const addEvent=(m,e)=>{const ev={id:newId(),...e};m.events.push(ev);navigator.vibrate?.(40);return ev};
+const openPick=(m,id)=>{pick=id;draft=m.events.find(e=>e.id===id).pos||null;scrollTo(0,0)};
+const setTime=(m,t)=>{edit.min=Math.floor(t/60);edit.sec=t%60};
+function reset(){edit=null;backTop=null;overlay='';pick=null;pen=null;draft=null;msg='';filter='all'}
+
+app.addEventListener('click',ev=>{
+const svg=ev.target.closest('#pick');
+if(svg){const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+draft={x:+Math.min(68,Math.max(0,p.x)).toFixed(1),y:+Math.min(52.5,Math.max(0,p.y)).toFixed(1)};render();return}
+const b=ev.target.closest('button');if(!b||b.disabled)return;const{act,arg}=b.dataset,m=match();
+clearTimeout(armTimer);
+if((['del','rm','half','end','unhalf'].includes(act)||act==='replace')&&armed!==act+arg){armed=act+arg;render();armTimer=setTimeout(()=>{armed='';render()},3000);return}
+armed='';
+if(act==='share'){shareFile();return}
+if(act==='backup'){const day=new Date().toLocaleDateString('sv-SE'),data=JSON.stringify(db);
+if(!dl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=`matcher-${day}.json`;a.click();db.backedUp=day;note='Nedladdningen har startats. Kontrollera att filen finns innan du raderar något.';save();render();return}
+dl.save({filename:`matcher-${day}.json`,data}).then(()=>{db.backedUp=day;note='Säkerhetskopian är skapad. Lägg filen i Drive eller SharePoint.';save();render()},()=>{note='Ingen fil sparades. Försök igen.';render()});return}
+if(act==='replace'){db.matches=db.matches.map(x=>incoming.find(n=>n.id===x.id)||x);note=`${incoming.length} ${incoming.length===1?'match ersatt':'matcher ersatta'} med filens innehåll.`;incoming=null}
+if(act==='keep'){note='Dina matcher är oförändrade.';incoming=null}
+if(act==='new'){view='new';scrollTo(0,0)}
+if(act==='season'){view='season';scrollTo(0,0)}
+if(act==='home'){view='home';cur=null;reset();note=''}
+if(act==='open'){cur=arg;view='live';tab='match';reset();scrollTo(0,0)}
+if(act==='del')db.matches=db.matches.filter(x=>x.id!==arg);
+if(act==='create'){const n={id:newId(),...info(),period:1,elapsed:0,since:null,done:false,events:[]};db.matches.push(n);cur=n.id;view='live';tab='match';reset()}
+if(act==='saveinfo'){Object.assign(m,info());overlay='';msg='Matchinformationen är sparad.'}
+if(act==='tab')tab=arg;
+if(act==='info'){overlay='info';scrollTo(0,0)}
+if(act==='opts')overlay='opts';
+if(act==='close'){overlay='';pen=null;edit=null}
+if(act==='edit'){backTop=app.querySelector('.scroll').scrollTop;edit={d:{...m.events.find(e=>e.id===arg)},sub:''};scrollTo(0,0)}
+if(edit){const d=edit.d,field=()=>Math.max(0,parseInt(val('min'))||0)*60+Math.min(59,Math.max(0,parseInt(val('sec'))||0));
+if(act==='field'){edit.sub=arg;if(arg==='time'){edit.err='';edit.was={period:d.period,sec:d.sec};setTime(m,(d.period-1)*m.half*60+d.sec)}if(arg==='place'){edit.was={pos:d.pos,body:d.body,volley:d.volley};draft=d.pos||null}}
+if(act==='back'){if(edit.sub==='time'||edit.sub==='place')Object.assign(d,edit.was);edit.sub=''}
+if(act==='evhalf'){let t=field();const n=+arg,start=(n-1)*m.half*60;if(t<start)t+=m.half*60;d.period=n;d.sec=t-start;setTime(m,t);edit.err=''}
+if(act==='evstep'||act==='evtime'){const start=(d.period-1)*m.half*60;let t=field();edit.err='';if(act==='evstep')t=Math.max(start,t+Number(arg));setTime(m,t);
+if(act==='evtime'){if(t<start)edit.err=`Halvlek 2 kan inte börja före ${m.half}:00.`;else{d.sec=t-start;edit.sub=''}}}
+if(act==='evtype'){d.type=arg;edit.sub=''}
+if(act==='evteam'){d.team=arg;edit.sub=''}
+if(act==='evdel')edit.sub='del';
+if(act==='evsave'){m.events=m.events.map(e=>e.id===d.id?d:e);edit=null}
+if(act==='evdelyes'){m.events=m.events.filter(e=>e.id!==d.id);edit=null}}
+if(act==='toggle')conf().on[arg]=!enabled(arg);
+if(act==='poss'){const s=conf();s.showPoss=!s.showPoss;db.matches.forEach(x=>{if(x.ball){flush(x);x.ball=null}})}
+if(act==='ball'){flush(m);m.ball=arg||null}
+if(act==='clock'){if(m.since){flush(m);stop(m);m.mark=m.elapsed}else{m.since=Date.now();m.done=false}}
+if(act==='half'){flush(m);m.halfUndo={ms:clockMs(m),running:!!m.since,at:Date.now()};m.ball=null;m.mark=0;m.since=null;m.elapsed=0;m.period=2;msg='Halvlek 1 avslutad. Fel? Tryck på tiden.'}
+if(act==='end'){if(m.done){m.done=false;msg=''}else{flush(m);stop(m);m.mark=m.elapsed;m.ball=null;m.done=true;msg='Matchen är avslutad.';overlay='share';note=''}}
+if(act==='unhalf'){flush(m);const u=m.halfUndo||{ms:m.half*60000,running:false,at:Date.now()},p=possTotals(m,clockMs(m));
+m.events.forEach(e=>{if(e.period===2){e.period=1;e.sec=Math.floor((+u.ms+(u.running&&e.wall?Math.max(0,e.wall-u.at):0))/1000)}});
+m.poss=[{us:p[0].us+p[1].us,them:p[0].them+p[1].them},{us:0,them:0}];m.ball=null;m.period=1;m.done=false;m.elapsed=+u.ms+(u.running?Date.now()-u.at:0);m.since=u.running?Date.now():null;m.mark=m.elapsed;delete m.halfUndo;overlay='';msg='Tillbaka i halvlek 1.'}
+if(act==='time'){const t=secs(m)+(m.period-1)*m.half*60;clockEdit={from:t,min:Math.floor(t/60),sec:t%60,err:''};overlay='time'}
+if(act==='step'||act==='savetime'){const n=id=>Math.max(0,parseInt(val(id))||0),low=(m.period-1)*m.half*60;let t=n('min')*60+Math.min(59,n('sec'));clockEdit.err='';
+if(act==='step')t=Math.max(low,t+Number(arg));
+clockEdit.min=Math.floor(t/60);clockEdit.sec=t%60;
+if(act==='savetime'){if(t<low)clockEdit.err=`Halvlek 2 kan inte börja före ${m.half}:00.`;
+else{const run=!!m.since;flush(m);stop(m);m.elapsed=Math.max(0,m.elapsed+(t-clockEdit.from)*1000);m.mark=m.elapsed;if(run)m.since=Date.now();overlay='';msg='Tiden ändrad.'}}}
+if(act==='add'){const[team,type]=arg.split(':'),when={team,period:m.period,sec:secs(m),wall:Date.now()};
+if(type==='pen'){pen=when;scrollTo(0,0)}else{const e=addEvent(m,{...when,type});msg=`Sparat: ${BUTTONS[type]}, ${m[team]}, ${minute(e,m.half)}’`;if(SHOTS.includes(type)||type==='own')openPick(m,e.id)}}
+if(act==='penres'){const e=addEvent(m,{...pen,type:arg,pen:true,pos:{...SPOT}});pen=null;msg=`Sparat: Straff, ${{goal:'mål',on:'räddad',off:'utanför',post:'stolpe'}[arg]}, ${m[e.team]}, ${minute(e,m.half)}’`}
+if(act==='done'){if(edit){edit.d.pos=draft;edit.sub=''}else{m.events.find(e=>e.id===pick).pos=draft;pick=null}}
+if(act==='skip')pick=null;
+if(act==='body'||act==='volley'){const e=picked(m);if(act==='body'){e.body=e.body===arg?'':arg;if(e.body==='head')e.volley=false}else{e.volley=!e.volley;if(e.volley&&e.body==='head')e.body=''}}
 if(act==='map')mapTeam=arg;
-if(act==='fewer'){fewer=arg==='1';more=false;view='match'}
-render()});
-setInterval(()=>{const c=document.getElementById('clock');if(c)c.textContent=clock()},500);
+if(act==='undo'){const e=m.events.pop();if(e)msg=`Ångrat: ${e.pen?'Straff':TYPES[e.type]}, ${m[e.team]}`}
+if(act==='rm'){m.events=m.events.filter(e=>e.id!==arg);if(pick===arg){pick=null;msg='Borttaget.'}}
+save();render()});
+
+app.addEventListener('change',async ev=>{const t=ev.target,m=match();
+if(t.id==='restore'){if(!t.files[0])return;
+if(!canSave){note='Kan inte läsa in, eftersom sparningen inte fungerar i den här webbläsaren.';render();return}
+try{const r=merge(db.matches,JSON.parse(await t.files[0].text()));db.matches.push(...r.add);save();incoming=r.dup.length?r.dup:null;note=`${r.add.length} nya matcher inlästa.${r.bad?` ${r.bad} kunde inte läsas.`:''}`}catch(e){note='Filen kunde inte läsas. Välj en säkerhetskopia från appen.'}
+render();return}
+if(t.id==='filter')filter=t.value;
+else if(t.id==='body')mapBody=t.value;
+else if(t.id==='season')seasonSel=t.value;
+else return;render()});
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.serviceWorker.ready.then(()=>{offlineReady=true;if(view==='home')render()})}
+navigator.storage?.persist?.().catch(()=>{});
+addEventListener('resize',()=>{if(view==='live'&&tab==='match'&&!overlay&&!pick&&!pen)render()});
+setInterval(()=>{const m=match();if(!m)return;const set=(id,v)=>{const n=document.getElementById(id);if(n)n.textContent=v};
+set('clock',clockText(m));set('p-us',pct(m,'us'));set('p-them',pct(m,'them'));const q=document.getElementById('poss');if(q)q.innerHTML=meters(m)},500);
 render();
 </script>
-
-</body></html>
+</body>
+</html>
